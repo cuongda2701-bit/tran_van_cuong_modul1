@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title> giá vé công viên giải trí</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h2> HỆ THỐNG TÍNH GIÁ VÉ CÔNG VIÊN GIẢI TRÍ </h2>
+      <input type="text"id="hoten" placeholder="Họ tên khách hàng ">
+      <br>
+      <input type="number"id ="tuoi" placeholder="Tuổi ">
+      <br>
+      <select id="loaive">
+      <option value="thuong"> Vé thường (150000) </option>
+      <option value="vip"> Vé VIP (300000) </option></option>
+      <option value="premium"> Vé Premium (500000) </option>
+      </select>
+      <br>
+      <input type="number" id="soluong" value="1" placeholder=" Số lượng vé ">
+      <br>
+      <select id="ngaydi">
+        <option value="thu2"> Thứ 2</option>
+        <option value="thu3"> Thứ 3 </option> 
+        <option value="thu4"> Thứ 4 </option> 
+        <option value="thu5"> Thứ 5 </option> 
+        <option value="thu6"> Thứ 6 ( +20% ) </option> 
+        <option value="thu7"> Thứ 7 (+20%) </option> 
+        <option value="chunhat"> Chủ nhật </option> 
+      </select>
+      <br>
+      <select id="coTheThanhVien">
+        <option value="co">Có</option>
+        <option value="khong"> Không</option>
+      </select>
+        <br> 
+        <button onclick="tinhTien()">Tính tiền vé </button>
+        <pre id="ketQua">Kết quả hiển hiển thị nè ah lợi </pre> 
+      <script>
+         function tinhTien() {V
+          let hoten = document.getElementById("hoten").value;
+          let tuoi = document.getElementById("tuoi").value;
+          let loaive = document.getElementById("loaive").value;
+          let soluong = document.getELementById("soluong").value;
+          let ngaydi = document.getElementById("ngaydi").value;
+          let coTheThanhVien = document.getElementById("coTheThanhVien").value;
+          if (hoten ==="" ||isNaN(tuoi) || isNaN(soluong) || soluong<=0 ) {
+            alert("Nhập đủ thông tin ")
+            return;
+       }
+          let giavegoc = 0;
+          let tenloaive = "";
+        if (loaive==="thuong"){
+          giavegoc = 150000;
+          tenloaive ="Vé thường"
+        }else if ( loaive==="vip" ){
+          giavegoc = 300000;
+          tenloaive =" Vé VIP"
+        }else if ( loaive==="premium"){
+          giavegoc = 500000;
+          tenloaive =" Vé Premium";
+        }
+        let sotuoi=1;
+        let xeploaikhachhang ="";
+        if ( tuoi<6 ) {
+          sotuoi=0 // miễn phí; 
+          xeploaikhachhang = " Trẻ em ( Miễn phí)";
+        }else if ( tuoi <=12 ){
+          sotuoi = 0.5;
+          xeploaikhachhang = " Trẻ em ";
+        }
+        let songay= 1.0;
+        let tenNgayDi = "Ngày thường ";
+        if ( ngaydi ==="thu7" || ngaydi ==="chunhat"){
+            songay = 1.2 
+            tenNgayDi = (ngaydi === "thu7") ? "Thứ 7 (+20%)" : "Chủ nhật (+20%)";
+        }
+        let giavedon = songay * sotuoi * giavegoc;
+        let sotienduocgiam = giavedon * soluong;
+        let phantramgiamthanhvien =0;
+         if (cothethanhvien) {
+          if (sotienduocgiam >= 2000000 ){
+          phantramgiamthanhvien =15 
+         } else if( sotienduocgiam >=1.000.000){
+          phantramgiamthanhvien=10
+         } else {
+          phantramgiamthanhvien = 5 
+         } 
+      }
+
+        
+   
+
+
+
+      </script>
+
+
+  </body>
+</html> 
