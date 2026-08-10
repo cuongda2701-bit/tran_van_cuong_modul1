@@ -5,8 +5,39 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
      <style>
-      
-     </style>
+          body{
+            font-family: Arial;
+        }
+
+        .a{
+            width:10px;
+            border:10px solid black;
+            padding:15px;
+        }
+
+        input{
+            width:11;
+            height:30px;
+            font-size:19.5px;
+            text-align:right;
+            margin-bottom:19,5px;
+        }
+
+        button{
+            width:170px;
+            height:33px;
+            margin:0px;
+            font-size:25px;
+            color:blue;
+            background:white;
+            border:2px solid #ddd;
+        }
+
+        button:hover{
+            background:#eee;
+        }
+    </style>
+    
   <body>
 
     
