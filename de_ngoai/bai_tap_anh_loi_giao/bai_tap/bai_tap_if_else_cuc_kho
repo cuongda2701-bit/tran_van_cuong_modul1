@@ -4,7 +4,12 @@
     <title> giá vé công viên giải trí</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
+     <style>
+      
+     </style>
   <body>
+
+    
       <h2> HỆ THỐNG TÍNH GIÁ VÉ CÔNG VIÊN GIẢI TRÍ </h2>
       <input type="text"id="hoten" placeholder="Họ tên khách hàng ">
       <br>
@@ -28,21 +33,21 @@
         <option value="chunhat"> Chủ nhật </option> 
       </select>
       <br>
-      <select id="coTheThanhVien">
+      <select id="cothethanhvien">
         <option value="co">Có</option>
         <option value="khong"> Không</option>
       </select>
         <br> 
         <button onclick="tinhTien()">Tính tiền vé </button>
-        <pre id="ketQua">Kết quả hiển hiển thị nè ah lợi </pre> 
+        <pre id="ketQua">Kết quả hiển hiển thị </pre> 
       <script>
-         function tinhTien() {V
+         function tinhTien() { 
           let hoten = document.getElementById("hoten").value;
           let tuoi = document.getElementById("tuoi").value;
           let loaive = document.getElementById("loaive").value;
-          let soluong = document.getELementById("soluong").value;
+          let soluong = document.getElementById("soluong").value;
           let ngaydi = document.getElementById("ngaydi").value;
-          let coTheThanhVien = document.getElementById("coTheThanhVien").value;
+          let cothethanhvien = document.getElementById("cothethanhvien").value;
           if (hoten ==="" ||isNaN(tuoi) || isNaN(soluong) || soluong<=0 ) {
             alert("Nhập đủ thông tin ")
             return;
@@ -69,10 +74,10 @@
           xeploaikhachhang = " Trẻ em ";
         }
         let songay= 1.0;
-        let tenNgayDi = "Ngày thường ";
+        let tenNgayDi = "gày thường ";
         if ( ngaydi ==="thu7" || ngaydi ==="chunhat"){
             songay = 1.2 
-            tenNgayDi = (ngaydi === "thu7") ? "Thứ 7 (+20%)" : "Chủ nhật (+20%)";
+            tenngayDi = (ngaydi === "thu7") ? "thứ 7 (+20%)" : "chủ nhật (+20%)";
         }
         let giavedon = songay * sotuoi * giavegoc;
         let sotienduocgiam = giavedon * soluong;
@@ -80,20 +85,30 @@
          if (cothethanhvien) {
           if (sotienduocgiam >= 2000000 ){
           phantramgiamthanhvien =15 
-         } else if( sotienduocgiam >=1.000.000){
+         } else if( sotienduocgiam >=1000000){
           phantramgiamthanhvien=10
          } else {
           phantramgiamthanhvien = 5 
          } 
       }
-
+      let phantramkhuyenmai = 0;
+      if (tuoi>18 && soluong >= 5 && cothethanhvien ){
+        phantramkhuyenmai = 5;
+      }
+      let tongphantramgiam = phantramgiamthanhvien + phantramkhuyenmai;
+      if ( tongphantramgiam > 30 ){
+        tongphantramgiam =30;
+      }
+      let tiengiam = sotienduocgiam * ( tongphantramgiam/ 30)
+      let thanhtien = sotienduocgiam - tiengiam 
+      let hoadon = `Khách hàng: ${hoten}\nThành tiền: ${thanhtien.toLocaleString('vi-VN')}đ`;
+      document.getElementById("ketQua").textContent= hoadon;
+  }
         
-   
-
 
 
       </script>
 
 
   </body>
-</html> 
+</html>  
