@@ -48,7 +48,7 @@
       <br>
       <select id="loaive">
       <option value="thuong"> Vé thường (150000) </option>
-      <option value="vip"> Vé VIP (300000) </option></option>
+      <option value="vip"> Vé VIP (300000) </option>
       <option value="premium"> Vé Premium (500000) </option>
       </select>
       <br>
@@ -61,7 +61,7 @@
         <option value="thu5"> Thứ 5 </option> 
         <option value="thu6"> Thứ 6 ( +20% ) </option> 
         <option value="thu7"> Thứ 7 (+20%) </option> 
-        <option value="chunhat"> Chủ nhật </option> 
+        <option value="chunhat"> Chủ nhật (+20%) </option> 
       </select>
       <br>
       <select id="cothethanhvien">
@@ -74,15 +74,26 @@
       <script>
          function tinhTien() { 
           let hoten = document.getElementById("hoten").value;
-          let tuoi = document.getElementById("tuoi").value;
+          let tuoiinput = document.getElementById("tuoi").value;
           let loaive = document.getElementById("loaive").value;
-          let soluong = document.getElementById("soluong").value;
+          let soluonginput = document.getElementById("soluong").value;
           let ngaydi = document.getElementById("ngaydi").value;
           let cothethanhvien = document.getElementById("cothethanhvien").value;
-          if (hoten ==="" ||isNaN(tuoi) || isNaN(soluong) || soluong<=0 ) {
-            alert("Nhập đủ thông tin ")
+          if (hoten ===""){
+            alert("Vui lòng nhập họ tên khách hàng");
             return;
-       }
+          }if (tuoiinput === "" || Number(tuoiinput) < 0 ) {
+            alert("Nhập độ tuổi hợp lệ ( không âm )");
+            return;
+          }
+          let tuoi= Number(tuoiinput);
+          if (soluonginput === "" ||
+          Number(soluonginput) <= 0 ||
+          Number(soluonginput) % 1 !== 0){
+            alert("số lượng nguyên vé lớn hơn 0");
+            return;
+          }
+          let soluong = Number(soluonginput); 
           let giavegoc = 0;
           let tenloaive = "";
         if (loaive==="thuong"){
@@ -96,19 +107,24 @@
           tenloaive =" Vé Premium";
         }
         let sotuoi=1;
-        let xeploaikhachhang ="";
-        if ( tuoi<6 ) {
+        let xeploaikhachhang =" Người lớn";
+        if ( tuoi<=6 ) {
           sotuoi=0 // miễn phí; 
           xeploaikhachhang = " Trẻ em ( Miễn phí)";
         }else if ( tuoi <=12 ){
           sotuoi = 0.5;
-          xeploaikhachhang = " Trẻ em ";
+          xeploaikhachhang = " Trẻ em (giảm 50% )";
         }
         let songay= 1.0;
-        let tenNgayDi = "gày thường ";
-        if ( ngaydi ==="thu7" || ngaydi ==="chunhat"){
-            songay = 1.2 
-            tenngayDi = (ngaydi === "thu7") ? "thứ 7 (+20%)" : "chủ nhật (+20%)";
+        let tenNgayDi = "ngày thường ";
+        if ( ngaydi ==="thu6" || ngaydi ==="thu7" || ngaydi ==="chunhat"){
+            songay = 1.2;
+          tenNgayDi =
+            ngaydi === "thu6"
+              ? "thứ 6 (+20%)"
+              : ngaydi === "thu7"
+              ? "thứ 7 (+20%)"
+              : "chủ nhật (+20%)";
         }
         let giavedon = songay * sotuoi * giavegoc;
         let sotienduocgiam = giavedon * soluong;
@@ -130,16 +146,23 @@
       if ( tongphantramgiam > 30 ){
         tongphantramgiam =30;
       }
-      let tiengiam = sotienduocgiam * ( tongphantramgiam/ 30)
-      let thanhtien = sotienduocgiam - tiengiam 
-      let hoadon = `Khách hàng: ${hoten}\nThành tiền: ${thanhtien.toLocaleString('vi-VN')}đ`;
-      document.getElementById("ketQua").textContent= hoadon;
+      let tiengiam = sotienduocgiam * ( tongphantramgiam/ 100);
+      let thanhtien = sotienduocgiam - tiengiam;
+      let hoadon= ` Khách hàng: ${hoten}
+      Loại khách: ${xeploaikhachhang} 
+      Loại vé: ${tenloaive} | Số lượng: ${soluong}
+      Ngày đi: ${tenNgayDi}
+      Giá vé gốc (1 vé): ${giavegoc.toLocaleString('vi-VN')}đ
+      Tổng tiền trước giảm: ${sotienduocgiam.toLocaleString('vi-VN')}đ
+      Mức giảm giá: ${tongphantramgiam}%
+      Số tiền được giảm: ${tiengiam.toLocaleString('vi-VN')}đ
+      THÀNH TIỀN: ${thanhtien.toLocaleString('vi-VN')}đ`;
+      document.getElementById("ketQua").textContent = hoadon;
+      
   }
         
 
 
       </script>
-
-
   </body>
-</html>  
+</html> 
